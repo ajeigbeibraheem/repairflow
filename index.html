@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14253c"><title>RepairFlow — Repair operations</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">R<span>↗</span></div><div><strong>RepairFlow</strong><small>REPAIR OPERATIONS</small></div></div><span class="local"><i></i> Local workspace</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">WORKSHOP / OVERVIEW</p><h1>Repair dashboard</h1><p>Track every device from intake to collection.</p></div><button id="new" class="primary">+ New repair</button></section>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<section class="stats" aria-label="Repair summary">
+<article><span>Active repairs</span><strong id="active">0</strong><small>Open work orders</small></article>
+<article><span>Awaiting parts</span><strong id="waiting">0</strong><small>Supply dependency</small></article>
+<article><span>Ready for pickup</span><strong id="ready">0</strong><small>Customer collection</small></article>
+<article><span>Overdue repairs</span><strong id="overdue" class="danger-text">0</strong><small>Past repair deadline</small></article>
+</section>
+<section class="panel"><div class="panel-head"><div><h2>Repair jobs</h2><p id="summary">No repair jobs</p></div><div class="actions"><button id="demo" class="secondary">Load demo</button><button id="export" class="secondary">Export CSV</button></div></div>
+<div class="filters"><label class="search">Search<input id="query" type="search" placeholder="Device, fault or reference"></label><label>Status<select id="status"><option value="all">All statuses</option><option value="active">Active repairs</option><option value="overdue">Overdue</option></select></label><label>Priority<select id="priority"><option value="all">All priorities</option><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></label><label>Sort by<select id="sort"><option value="recent">Recently updated</option><option value="priority">Priority</option><option value="due">Due date</option></select></label></div>
+<div id="jobs" class="jobs"></div></section>
+<footer><p>Data stays in this browser. Use non-sensitive repair references; no cloud sync or authentication.</p><button class="text-button" id="clear">Clear local data</button></footer>
+</main>
+<dialog id="editor"><form id="job-form"><div class="dialog-head"><h2 id="editor-title">New repair</h2><button type="button" class="text-button" id="close-editor" aria-label="Close">✕</button></div><p class="muted">Record the device and the reported issue.</p><label>Device model<input name="device" required maxlength="80" placeholder="e.g. iPhone 13"></label><label>Reported fault<textarea name="fault" required maxlength="240" rows="3" placeholder="Describe the issue"></textarea></label><label>Customer reference (optional)<input name="reference" maxlength="50" placeholder="e.g. Ticket A104 (no personal details)"></label><div class="form-grid"><label>Priority<select name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></label><label>Repair due date<input name="due" type="date"></label></div><label>Estimated cost (NGN)<input name="estimate" type="number" min="0" max="1000000000" step="0.01" placeholder="Optional"></label><p id="form-error" class="danger-text" role="alert" hidden></p><div class="dialog-actions"><button type="button" id="cancel-editor" class="secondary">Cancel</button><button type="submit" class="primary">Save repair</button></div></form></dialog>
+<dialog id="details"><div class="dialog-head"><h2 id="detail-title">Repair details</h2><button class="text-button" id="close-details" aria-label="Close">✕</button></div><div id="detail-content"></div></dialog>
+<script type="module" src="src/app.js"></script>
+</body></html>
