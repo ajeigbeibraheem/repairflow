@@ -62,6 +62,4 @@ Parts delays can occur during diagnosis or repair. Testing can send a repair bac
 
 This is a single-browser MVP, not a production multi-user workshop system. It does not provide authentication, a backend, inventory quantities, cloud sync, customer notifications, backups or a service worker. The CSV is a reporting export, not a restorable full backup. Data can be lost if browser storage is cleared. Do not enter sensitive customer information. Future work could add parts inventory, payment records, a database-backed API, authentication, restoreable backups and end-to-end browser tests.
 
-## Development provenance
 
-The initial scaffold was generated with ChatGPT as a learning aid. Review, run and extend the code yourself; document your own contributions and verify that the final project complies with any program's code-sample eligibility and AI-use requirements. The demo records are fictional.
